@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>30-Day Digital Product Master Planner</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome Images/Icons via CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --bg-color: #0A0A0F;
+            --gold: #D4AF37;
+            --rose-gold: #B76E79;
+            --success: #4CAF50;
+            --glass-bg: rgba(255, 255, 255, 0.04);
+            --glass-border: rgba(212, 175, 55, 0.15);
+            --text-main: #F3F4F6;
+            --text-muted: #9CA3AF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(ellipse at center, #0D0D1A, #0A0A0F);
+            color: var(--text-main);
+            font-family: 'Inter', 'Hind Siliguri', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .app-container {
+            display: flex;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* --- SIDEBAR --- */
+        .sidebar {
+            width: 280px;
+            height: 100vh;
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid var(--glass-border);
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 100;
+            transition: transform 0.3s ease;
+        }
+
+        .brand-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 1rem;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--gold);
+            background: var(--glass-bg);
+            box-shadow: inset 0 0 8px rgba(212, 175, 55, 0.1);
+            transform: translateX(5px);
+        }
+
+        .sidebar-footer {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-action {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Hind Siliguri', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-action:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .btn-reset {
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+        .btn-reset:hover {
+            border-color: #EF4444;
+            color: #EF4444;
+            background: rgba(239, 68, 68, 0.05);
+        }
+
+        /* --- MAIN CONTENT --- */
+        .main-content {
+            margin-left: 280px;
+            flex-1: 1;
+            width: calc(100% - 280px);
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        /* Sticky Header */
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 90;
+            margin-bottom: 2rem;
+        }
+
+        .header-shimmer {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            background: linear-gradient(75deg, #A17F1A 20%, #D4AF37 40%, #FFF3CD 50%, #D4AF37 60%, #A17F1A 80%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 4s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .header-stat-item {
+            background: var(--glass-bg);
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+        }
+
+        /* Hamburger & Mobile */
+        .menu-toggle {
+            display: none;
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            z-index: 101;
+            background: var(--gold);
+            color: #000;
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .glass-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', 'Hind Siliguri', serif;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 0.5rem;
+        }
+
+        /* --- SECTION 1: DASHBOARD --- */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .mini-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 1.2rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .mini-card h4 {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .mini-card p {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--rose-gold);
+        }
+
+        .dashboard-center {
+            display: flex;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .progress-circle-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .circle-svg {
+            transform: rotate(-90deg);
+        }
+
+        .circle-bg {
+            fill: none;
+            stroke: rgba(255,255,255,0.03);
+            stroke-width: 8;
+        }
+
+        .circle-progress {
+            fill: none;
+            stroke: var(--gold);
+            stroke-width: 8;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.5s ease;
+        }
+
+        .motivation-container {
+            flex: 2;
+            min-width: 280px;
+            background: rgba(212, 175, 55, 0.03);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--gold);
+        }
+
+        .quote-text {
+            font-style: italic;
+            font-size: 1.1rem;
+            color: #FFF;
+            margin-bottom: 10px;
+        }
+
+        .focus-input {
+            width: 100%;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid var(--glass-border);
+            color: #fff;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        /* --- SECTION 2: TASK PLAN --- */
+        .day-navigation {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .day-btn {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        .day-btn.active, .day-btn:hover {
+            background: var(--gold);
+            color: #000;
+            font-weight: bold;
+        }
+
+        .day-header-card {
+            background: rgba(212, 175, 55, 0.05);
+            border: 1px solid var(--gold);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .linear-progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 4px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .linear-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--rose-gold), var(--gold));
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .task-item {
+            background: rgba(255,255,255,0.01);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 8px;
+            padding: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .task-item:hover {
+            border-color: rgba(212,175,55,0.3);
+        }
+
+        .task-main-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* Custom Checkbox Animation */
+        .checkbox-container {
+            position: relative;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+
+        .checkbox-container input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0;
+            width: 0;
+        }
+
+        .checkmark {
+            height: 22px;
+            width: 22px;
+            background-color: transparent;
+            border: 2px solid var(--text-muted);
+            border-radius: 4px;
+            display: inline-block;
+            position: relative;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .checkbox-container input:checked ~ .checkmark {
+            background-color: var(--success);
+            border-color: var(--success);
+            transform: scale(1.1);
+        }
+
+        .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+            left: 7px;
+            top: 3px;
+            width: 5px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .checkbox-container input:checked ~ .checkmark:after {
+            display: block;
+        }
+
+        .time-label {
+            color: var(--rose-gold);
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: rgba(183, 110, 121, 0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .task-text {
+            flex: 1;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        .task-item.completed .task-text {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .btn-expand {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .sub-tasks-box {
+            margin-top: 10px;
+            padding-left: 35px;
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            border-left: 1px dashed rgba(255,255,255,0.1);
+        }
+
+        .sub-task-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        .task-inputs-field {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .task-inputs-field input, .task-inputs-field textarea {
+            background: rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.08);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            width: 100%;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        /* --- SECTION 3: CALENDAR GRID --- */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+        }
+
+        .calendar-day-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .calendar-day-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .cal-day-num {
+            font-size: 1.4rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .cal-badge {
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.08);
+            margin: 4px auto;
+            display: inline-block;
+        }
+
+        .cal-mini-progress {
+            width: 100%;
+            height: 4px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 2px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .cal-mini-fill {
+            height: 100%;
+            background: var(--gold);
+            width: 0%;
+        }
+
+        /* --- TABLES --- */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        th {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        input[type="text"].table-input, input[type="number"].table-input {
+            background: transparent;
+            border: none;
+            border-bottom: 1px dashed rgba(255,255,255,0.2);
+            color: white;
+            width: 100%;
+            padding: 4px;
+        }
+
+        input[type="text"].table-input:focus {
+            border-bottom-color: var(--gold);
+            outline: none;
+        }
+
+        .badge-status {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* --- SECTION 6: INCOME TRACKER --- */
+        .income-bar-wrapper {
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .milestones {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* --- MINDSET CORNER --- */
+        .mood-box {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .mood-btn {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Hind Siliguri', sans-serif;
+            transition: all 0.2s;
+        }
+
+        .mood-btn.active {
+            background: var(--rose-gold);
+            border-color: var(--rose-gold);
+            color: white;
+        }
+
+        .slider-wrapper {
+            margin: 1.5rem 0;
+        }
+
+        .slider-wrapper label {
+            display: block;
+            margin-bottom: 8px;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--gold);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #12121A;
+            border: 1px solid var(--gold);
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Toast Notifications */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(20, 20, 30, 0.9);
+            border-left: 4px solid var(--gold);
+            padding: 12px 24px;
+            border-radius: 4px;
+            color: white;
+            z-index: 300;
+            font-family: 'Hind Siliguri', sans-serif;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 1024px) {
+            .calendar-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding: 1rem;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .calendar-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="particle-canvas"></canvas>
+    <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+
+    <div class="app-container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div>
+                <div class="brand-title">Master Planner</div>
+                <ul class="nav-links">
+                    <li><a href="#dashboard" class="active"><i class="fas fa-chart-pie"></i> ড্যাশবোর্ড</a></li>
+                    <li><a href="#today-plan"><i class="fas fa-tasks"></i> আজকের টাস্ক প্ল্যান</a></li>
+                    <li><a href="#calendar-grid"><i class="fas fa-calendar-alt"></i> ৩০ দিনের গ্রিড</a></li>
+                    <li><a href="#pinterest-guide"><i class="fab fa-pinterest"></i> পিন্টারেস্ট গাইড</a></li>
+                    <li><a href="#product-tracker"><i class="fas fa-box-open"></i> প্রোডাক্ট ট্র্যাকার</a></li>
+                    <li><a href="#income-tracker"><i class="fas fa-wallet"></i> ইনকাম ট্র্যাকার</a></li>
+                    <li><a href="#weekly-review"><i class="fas fa-sync-alt"></i> উইকলি রিভিউ</a></li>
+                    <li><a href="#mindset-corner"><i class="fas fa-brain"></i> মাইন্ডসেট কর্নার</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-footer">
+                <button class="btn-action" onclick="window.print()"><i class="fas fa-print"></i> এক্সপোর্ট / প্রিন্ট</button>
+                <button class="btn-action btn-reset" onclick="openResetModal()"><i class="fas fa-trash-alt"></i> রিসেট অল ডেটা</button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            
+            <!-- STICKY TOP HEADER -->
+            <header class="sticky-header">
+                <div class="header-shimmer">30-Day Digital Business</div>
+                <div class="header-stats">
+                    <div class="header-stat-item" id="header-day-count">Day: 1</div>
+                    <div class="header-stat-item" id="header-streak">Streak: 0 🔥</div>
+                    <div class="header-stat-item" id="header-date">তারিখ: --/--/----</div>
+                </div>
+            </header>
+
+            <!-- SECTION 1: DASHBOARD -->
+            <section id="dashboard" class="glass-card">
+                <h2 class="section-title"><i class="fas fa-chart-pie"></i> ড্যাশবোর্ড</h2>
+                <div class="dashboard-grid">
+                    <div class="mini-card"><h4>আজকের দিন</h4><p id="dash-day">Day 1</p></div>
+                    <div class="mini-card"><h4>টানা সক্রিয় (Streak)</h4><p id="dash-streak">0 দিন 🔥</p></div>
+                    <div class="mini-card"><h4>মোট পিন (এই মাসে)</h4><p id="dash-total-pins">0টি</p></div>
+                    <div class="mini-card"><h4>সর্বমোট সেলস</h4><p id="dash-total-sales">$0.00</p></div>
+                </div>
+                <div class="dashboard-center">
+                    <div class="progress-circle-container">
+                        <svg width="160" height="160" class="circle-svg">
+                            <circle class="circle-bg" cx="80" cy="80" r="70"></circle>
+                            <circle class="circle-progress" id="circle-progress" cx="80" cy="80" r="70" stroke-dasharray="440" stroke-dashoffset="440"></circle>
+                        </svg>
+                        <div style="margin-top: 10px; text-align: center;">
+                            <span id="circle-percent" style="font-weight: 700; color: var(--gold);">0%</span> সম্পন্ন
+                        </div>
+                    </div>
+                    <div class="motivation-container">
+                        <div class="quote-text" id="motivation-quote">"প্রথম সপ্তাহ সবচেয়ে কঠিন। শুরু করেছ — এটাই বড় কথা।"</div>
+                        <label for="today-focus">আজকের মূল ফোকাস (Today's Focus):</label>
+                        <input type="text" id="today-focus" class="focus-input" placeholder="আজকের প্রধান লক্ষ্যটি এখানে লিখুন..." oninput="saveDashboardData()">
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: DAILY TASK PLAN -->
+            <section id="today-plan" class="glass-card">
+                <h2 class="section-title"><i class="fas fa-tasks"></i> আজকের দিনের ফুল টাস্ক প্ল্যান</h2>
+                
+                <div class="day-navigation" id="dayNavigation">
+                    <!-- Buttons Generated via JS -->
+                </div>
+
+                <div class="day-header-card">
+                    <h3 id="current-day-title" style="font-family: 'Playfair Display', serif; color: var(--gold);">DAY 1 — প্ল্যান</h3>
+                    <p id="current-day-theme" style="font-size: 0.95rem; color: var(--rose-gold); margin-top: 5px;">থিম: সেটআপ এবং প্রথম প্রোডাক্ট রিসার্চ</p>
+                    <div class="linear-progress-bar">
+                        <div class="linear-progress-fill" id="day-progress-fill"></div>
+                    </div>
+                </div>
+
+                <div class="task-list" id="taskListContainer">
+                    <!-- Time-based Tasks Generated via JS -->
+                </div>
+            </section>
+
+            <!-- SECTION 3: 30-DAY CALENDAR GRID -->
+            <section id="calendar-grid" class="glass-card">
+                <h2 class="section-title"><i class="fas fa-calendar-alt"></i> 30-Day Calendar Grid</h2>
+                <div class="calendar-grid" id="calendarGridContainer">
+                    <!-- 5x6 Grid Via JS -->
+                </div>
+            </section>
+
+            <!-- SECTION 4: PINTEREST MASTER GUIDE -->
+            <section id="pinterest-guide" class="glass-card">
+                <h2 class="section-title"><i class="fab fa-pinterest"></i> Pinterest Master Guide</h2>
+                
+                <div style="margin-bottom: 1.5rem;">
+                    <span style="font-size: 0.9rem; color: var(--text-muted);">Daily Pin Target tracker:</span>
+                    <div class="linear-progress-bar" style="height:12px;">
+                        <div class="linear-progress-fill" id="pin-target-fill" style="width: 60%;"></div>
+                    </div>
+                    <p style="font-size: 0.85rem; margin-top: 5px; text-align: right;" id="pin-target-text">0/15 pins today</p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; flex-wrap: wrap;" class="dashboard-center">
+                    <div style="background: rgba(255,255,255,0.01); border: 1px solid var(--glass-border); padding: 1.2rem; border-radius: 8px;">
+                        <h4 style="color: var(--gold); margin-bottom: 10px;"><i class="fas fa-lightbulb"></i> Pinterest Rules</h4>
+                        <ul style="list-style-type: none; font-size: 0.85rem; line-height: 1.6; display:flex; flex-direction:column; gap:6px; font-family:'Hind Siliguri', sans-serif;">
+                            <li>✦ Gumroad direct link না দিয়ে GitHub Pages preview লিংক দাও</li>
+                            <li>✦ Description এ ২০+ keyword লেখো</li>
+                            <li>✦ প্রতিটা pin আলাদা board এ দাও</li>
+                            <li>✦ Video pin বানাও — ২x reach পাবে</li>
+                            <li>✦ Vertical image (1000×1500px) ব্যবহার করো</li>
+                            <li>✦ Title এ power word দাও: FREE / Premium / Aesthetic / 2026</li>
+                            <li>✦ Peak time: ১০am, ১২pm, ৮pm</li>
+                            <li>✦ ৭ দিন না — ৩০ দিন consistent থাকো</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--rose-gold); margin-bottom: 10px;">Weekly Content Calendar</h4>
+                        <div style="display:grid; grid-template-columns: repeat(7, 1fr); gap: 4px; font-size: 0.75rem; text-align: center;">
+                            <div style="background: rgba(255,255,255,0.04); padding: 6px; border-radius: 4px;">Mon<br><b style="color:var(--gold)">Launch</b></div>
+                            <div style="background: rgba(255,255,255,0.04); padding: 6px; border-radius: 4px;">Tue<br><b style="color:var(--gold)">Lstyle</b></div>
+                            <div style="background: rgba(255,255,255,0.04); padding: 6px; border-radius: 4px;">Wed<br><b style="color:var(--gold)">Tips</b></div>
+                            <div style="background: rgba(255,255,255,0.04); padding: 6px; border-radius: 4px;">Thu<br><b style="color:var(--gold)">Deep</b></div>
+                            <div style="background: rgba(255,255,255,0.04); padding: 6px; border-radius: 4px;">Fri<br><b style="color:var(--gold)">Revw</b></div>
+                            <div style="background: rgba(255,255,255,0.04); padding: 6px; border-radius: 4px;">Sat<br><b style="color:var(--gold)">Trend</b></div>
+                            <div style="background: rgba(255,255,255,0.04); padding: 6px; border-radius: 4px;">Sun<br><b style="color:var(--gold)">Rest</b></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: PRODUCT TRACKER -->
+            <section id="product-tracker" class="glass-card">
+                <h2 class="section-title"><i class="fas fa-box-open"></i> Product Tracker</h2>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product Name</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Pins Done</th>
+                                <th>Sales</th>
+                                <th>Gumroad Link</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productTableBody">
+                            <!-- Pre-filled products injected via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- SECTION 6: INCOME TRACKER -->
+            <section id="income-tracker" class="glass-card">
+                <h2 class="section-title"><i class="fas fa-wallet"></i> Income Tracker</h2>
+                <div style="display: flex; gap: 15px; align-items: center; margin-bottom: 1rem;">
+                    <label for="monthly-goal" style="font-family:'Hind Siliguri', sans-serif;">Monthly Goal ($):</label>
+                    <input type="number" id="monthly-goal" value="200" style="background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border); color: white; padding: 6px; border-radius: 4px; width: 100px;" oninput="updateIncomeTracker()">
+                </div>
+                <div class="income-bar-wrapper">
+                    <div class="linear-progress-bar" style="height: 16px;">
+                        <div class="linear-progress-fill" id="income-progress-fill"></div>
+                    </div>
+                    <div class="milestones">
+                        <span>$0</span>
+                        <span>$10 🎉</span>
+                        <span>$25 ⚡</span>
+                        <span>$50 🔥</span>
+                        <span>$100 👑</span>
+                        <span>$200 💎</span>
+                    </div>
+                </div>
+                <div id="income-motivation" style="font-style: italic; color: var(--gold); text-align: center; margin-top: 10px;"></div>
+            </section>
+
+            <!-- SECTION 7: WEEKLY REVIEW -->
+            <section id="weekly-review" class="glass-card">
+                <h2 class="section-title"><i class="fas fa-sync-alt"></i> Weekly Review (4 Weeks)</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;" id="weeklyReviewContainer">
+                    <!-- 4 Week Cards generated via JS -->
+                </div>
+            </section>
+
+            <!-- SECTION 8: MINDSET CORNER -->
+            <section id="mindset-corner" class="glass-card">
+                <h2 class="section-title"><i class="fas fa-brain"></i> Mindset Corner</h2>
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="font-family:'Hind Siliguri', sans-serif;">Daily Affirmation (এডিটেবল):</label>
+                    <textarea id="affirmation-input" class="focus-input" rows="3" oninput="saveMindsetData()">"আমি প্রতিদিন এগিয়ে যাচ্ছি। আমার কাজের মূল্য আছে। সাফল্য আসছেই।"</textarea>
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="font-family:'Hind Siliguri', sans-serif;">আজকের Mood:</label>
+                    <div class="mood-box" id="moodBox">
+                        <button class="mood-btn" data-mood="😴 ক্লান্ত">😴 ক্লান্ত</button>
+                        <button class="mood-btn" data-mood="😤 Frustrated">😤 Frustrated</button>
+                        <button class="mood-btn" data-mood="😊 ভালো">😊 ভালো</button>
+                        <button class="mood-btn" data-mood="🔥 Motivated">🔥 Motivated</button>
+                        <button class="mood-btn" data-mood="👑 Unstoppable">👑 Unstoppable</button>
+                    </div>
+                </div>
+                <div class="slider-wrapper">
+                    <label>Motivation Level (1-10): <span id="motivation-val">7</span></label>
+                    <input type="range" id="motivation-slider" min="1" max="10" value="7" oninput="saveMindsetData()">
+                </div>
+                <div style="background: rgba(214, 175, 55, 0.04); border: 1px solid var(--gold); padding: 1rem; border-radius: 8px; font-family:'Hind Siliguri', sans-serif; font-size: 0.9rem;">
+                    "তুমি যা বানাচ্ছ সেটা real business। ৭ দিনে হয় না — ৩০ দিন পুরো দাও। Pinterest algorithm warm হতে ৩-৬ সপ্তাহ লাগে। তুমি সঠিক পথেই আছ। শুধু থামবে না।" 💛
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- CONFIRMATION MODAL -->
+    <div class="modal" id="resetModal">
+        <div class="modal-content">
+            <h3 style="color: #EF4444; margin-bottom: 10px;">আপনি কি নিশ্চিত?</h3>
+            <p>রিসেট করলে আপনার সেভ করা সমস্ত ডেটা চিরতরে মুছে যাবে!</p>
+            <div class="modal-actions">
+                <button class="btn-action" onclick="closeResetModal()">বাতিল করুন</button>
+                <button class="btn-action btn-reset" onclick="resetAllData()">হ্যাঁ, সব ডিলিট করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast" id="toast">ডেটা সফলভাবে সংরক্ষিত হয়েছে!</div>
+
+    <script>
+        // --- CONSTANTS & STRUCTURES ---
+        let currentSelectedDay = 1;
+        let plannerData = {};
+
+        const themes = [
+            "সেটআপ এবং প্রথম প্রোডাক্ট রিসার্চ", "Gumroad প্রোফাইল ও প্রথম লিস্টিং তৈরি", "Pinterest বিজনেস অ্যাকাউন্ট কাস্টমাইজেশন",
+            "প্রথম পিন ব্যাচ ডিজাইন ও আপলোড", "প্রোডাক্টের GitHub Pages প্রিভিউ মেকিং", "কীওয়ার্ড রিসার্চ ও বোর্ড এসইও", "সাপ্তাহিক রিভিও ও মাইন্ডসেট চেক",
+            "দ্বিতীয় প্রোডাক্ট আইডিয়া ও স্ট্রাকচার", "কনটেন্ট রিপারপাসিং ট্রিকস", "ভিডিও পিন মেকিং ও আপলোড", "গামরোড ডেসক্রিপশন অপটিমাইজেশন",
+            "পিন্টারেস্ট ট্রেন্ডস ট্র্যাকিং", "কম্পিটিটর পিন অ্যানালাইসিস", "২য় সপ্তাহের ডেটা ইভালুয়েশন", "৩য় প্রোডাক্ট ডেভেলপমেন্ট",
+            "অ্যাস্থেটিক লাইফস্টাইল পিন ক্রিয়েশন", "অডিয়েন্স রিলেশন ও ট্রাফিক অপটিমাইজেশন", "ভ্যালু/টিপস ভিত্তিক ইনফোগ্রাফিক পিন",
+            "গামরোড থাম্বনেইল রি-ডিজাইন", "মাল্টিপল বোর্ড পিনিং", "৩য় সপ্তাহের গ্লোবাল অ্যানালিটিক্স", "৪র্থ প্রিমিয়াম প্রোডাক্ট লঞ্চ",
+            "পিনিং স্কেডিউলিং ও অটোমেশন", "হাই-কনভার্সন টাইটেল রাইটিং", "লিংক বিল্ডিং ও প্রিভিউ মডিফিকেশন", "পাস্ট ডেটা অপটিমাইজেশন",
+            "ভিডিও ও স্টোরি পিন ট্রায়াল", "ফাইনাল উইক বুস্টিং", "গ্র্যান্ড সেলস অপটিমাইজেশন", "৩০ দিনের জার্নি সেলিব্রেশন"
+        ];
+
+        const defaultTasks = [
+            { id: "t1", time: "সকাল ৬:০০", text: "ঘুম থেকে উঠা ও রিফ্রেশমেন্ট", subtasks: ["পানি খাও (২ গ্লাস)", "৫ মিনিট stretch", "আজকের plan review করো"], hasInput: false },
+            { id: "t2", time: "সকাল ৭:০০-৮:৩০", text: "🔨 PRODUCT WORK (ডেভেলপমেন্ট ব্লগ)", subtasks: ["নতুন HTML product কাজ শুরু / চলমান product এগিয়ে নাও", "Design review করো", "Feature test করো"], hasInput: true, placeholder: "আজ কোন product এ কাজ করবে?" },
+            { id: "t3", time: "সকাল ৮:০০-৯:৩০", text: "📝 GUMROAD WORK OPTIMIZATION", subtasks: ["Product listing লেখো / আপডেট করো", "SEO title + description চেক করো", "Thumbnail/mockup আপডেট করো", "Tags ও keywords যোগ করো"], hasInput: false },
+            { id: "t4", time: "সকাল ৯:৩০-১০:০০", text: "🎨 PIN DESIGN (Canva / Figma)", subtasks: ["আজকের ৫টা pin design করো", "Product screenshot pin / Lifestyle/aesthetic pin", "Text-based value pin / Preview pin / Trending keyword pin"], hasInput: false },
+            { id: "t5", time: "সকাল ১০:০০", text: "📌 PINTEREST UPLOAD BATCH 1", subtasks: ["৫টা pin upload করো", "প্রতিটায় description লেখো (২০+ keywords)", "সঠিক board-এ pin করো", "GitHub preview link দাও (Gumroad direct না)"], hasInput: false },
+            { id: "t6", time: "দুপুর ১২:০০", text: "📌 PINTEREST UPLOAD BATCH 2", subtasks: ["৫টা pin upload করো", "নতুন design বা repurposed content", "Different board এ pin করো", "Story pin / video pin চেষ্টা করো"], hasInput: false },
+            { id: "t7", time: "দুপুর ১২:৩০", text: "বিরতি + দুপুরের খাবার 🍽️", subtasks: [], hasInput: false },
+            { id: "t8", time: "দুপুর ১:০০-২:০০", text: "🔍 RESEARCH TIME & COMPETITOR CHECK", subtasks: ["Pinterest trends দেখো (আজকের niche)", "Competitor pins analyze করো", "নতুন keyword list তৈরি করো"], hasInput: true, placeholder: "নতুন product idea নোট করো এখানে..." },
+            { id: "t9", time: "বিকাল ৩:০০", text: "📊 ANALYTICS CHECK & STATS INPUT", subtasks: [], hasInput: true, placeholder: "Imp, Clicks, Profile Visits এবং Gumroad Views ইনপুট দিন...", isAnalytics: true },
+            { id: "t10", time: "বিকাল ৪:০০-৬:০০", text: "🔨 PRODUCT WORK BLOCK 2", subtasks: ["সকালের কাজ continue করো", "Listing copy improve করো", "GitHub Pages preview update"], hasInput: false },
+            { id: "t11", time: "রাত ৮:০০", text: "📌 PINTEREST UPLOAD BATCH 3 (PEAK TIME)", subtasks: ["৩-৫টা pin upload করো (evening peak time)", "Best design গুলো এই batch-এ দাও"], hasInput: false },
+            { id: "t12", time: "রাত ৯:০০-১০:০০", text: "📋 DAILY REVIEW", subtasks: [], hasInput: true, placeholder: "আজ মোট পিন? সেলস? সেরা কাজ? কালকের প্রাইয়োরিটি?", isDailyReview: true },
+        ];
+
+        const defaultProducts = [
+            { name: "That Girl Master Planner Pro", price: "$0+", status: "✅ Live", pins: 12, sales: 5 },
+            { name: "Start Strong Morning Routine", price: "$2.99", status: "✅ Live", pins: 8, sales: 2 },
+            { name: "2026 Annual Reset Planner", price: "$2.99", status: "📌 Needs Pins", pins: 4, sales: 0 },
+            { name: "Premium Vision Board Planner", price: "$5.99", status: "🔨 Building", pins: 0, sales: 0 },
+            { name: "30-Day Glow-Up Planner", price: "$3.10", status: "✅ Live", pins: 15, sales: 9 },
+            { name: "That Girl ERA Planner", price: "$9+", status: "🔥 Selling", pins: 22, sales: 14 },
+            { name: "Soft Life Annual Planner", price: "$9-$16", status: "⏸ Paused", pins: 5, sales: 1 },
+            { name: "AURA FEMME Template", price: "$30", status: "🔨 Building", pins: 0, sales: 0 },
+            { name: "AXIOM Template", price: "$60", status: "📌 Needs Pins", pins: 2, sales: 0 }
+        ];
+
+        // --- INIT & LOCAL STORAGE ---
+        window.addEventListener('DOMContentLoaded', () => {
+            initCanvasParticles();
+            loadAllData();
+            setupStickyDate();
+            renderDayNavigation();
+            renderActiveDayTasks();
+            renderCalendarGrid();
+            renderProductTracker();
+            renderWeeklyReview();
+            setupIntersectionObserver();
+            setupSidebarNav();
+        });
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        function loadAllData() {
+            const stored = localStorage.getItem('master_planner_data');
+            if (stored) {
+                plannerData = JSON.parse(stored);
+            } else {
+                plannerData = {
+                    days: {},
+                    dashboard: { focus: "", streak: 5 },
+                    products: defaultProducts,
+                    incomeGoal: 200,
+                    mindset: { affirmation: "", mood: "", motivation: 7 },
+                    weekly: {}
+                };
+                for(let i=1; i<=30; i++) {
+                    plannerData.days[i] = {
+                        completed: false,
+                        progress: 0,
+                        notes: {},
+                        tasksChecked: {},
+                        pinCount: 0,
+                        hasSale: false
+                    };
+                }
+                saveToLocalStorage();
+            }
+
+            // Load values to fields
+            document.getElementById('today-focus').value = plannerData.dashboard.focus || "";
+            document.getElementById('monthly-goal').value = plannerData.incomeGoal || 200;
+            if(plannerData.mindset) {
+                document.getElementById('affirmation-input').value = plannerData.mindset.affirmation || `"আমি প্রতিদিন এগিয়ে যাচ্ছি। আমার কাজের মূল্য আছে। সাফল্য আসছেই।"`;
+                document.getElementById('motivation-slider').value = plannerData.mindset.motivation || 7;
+                document.getElementById('motivation-val').innerText = plannerData.mindset.motivation || 7;
+                if(plannerData.mindset.mood) {
+                    const btn = document.querySelector(`[data-mood="${plannerData.mindset.mood}"]`);
+                    if(btn) btn.classList.add('active');
+                }
+            }
+            updateGlobalDashboardStats();
+        }
+
+        function saveToLocalStorage() {
+            localStorage.setItem('master_planner_data', JSON.stringify(plannerData));
+        }
+
+        function setupStickyDate() {
+            const now = new Date();
+            document.getElementById('header-date').innerText = `তারিখ: ${now.toLocaleDateString('bn-BD')}`;
+        }
+
+        // --- DASHBOARD UPDATES ---
+        function saveDashboardData() {
+            plannerData.dashboard.focus = document.getElementById('today-focus').value;
+            saveToLocalStorage();
+        }
+
+        function updateGlobalDashboardStats() {
+            let totalPins = 0;
+            let completedDays = 0;
+            let calculatedSales = 0;
+
+            // Compute via days and products
+            plannerData.products.forEach(p => {
+                const sCount = parseInt(p.sales) || 0;
+                const pr = parseFloat(p.price.replace(/[^0-9.]/g, '')) || 0;
+                calculatedSales += (sCount * pr);
+            });
+
+            for(let i=1; i<=30; i++) {
+                if(plannerData.days[i].progress >= 80) completedDays++;
+                totalPins += parseInt(plannerData.days[i].pinCount || 0);
+            }
+
+            // Update DOM
+            document.getElementById('dash-day').innerText = `Day ${currentSelectedDay}`;
+            document.getElementById('header-day-count').innerText = `Day: ${currentSelectedDay}`;
+            document.getElementById('dash-total-pins').innerText = totalPins + "টি";
+            document.getElementById('dash-total-sales').innerText = `$${calculatedSales.toFixed(2)}`;
+            
+            const completionPercent = Math.round((completedDays / 30) * 100);
+            document.getElementById('circle-percent').innerText = `${completionPercent}%`;
+            
+            // Circular Animation Stroke
+            const circle = document.getElementById('circle-progress');
+            const radius = circle.r.baseVal.value;
+            const circumference = radius * 2 * Math.PI;
+            const offset = circumference - (completionPercent / 100) * circumference;
+            circle.style.strokeDashoffset = offset;
+
+            // Quote Logic
+            let quote = "";
+            if(currentSelectedDay <= 7) quote = "প্রথম সপ্তাহ সবচেয়ে কঠিন। শুরু করেছ — এটাই বড় কথা।";
+            else if(currentSelectedDay <= 14) quote = "তুমি ইতিমধ্যে অনেকের চেয়ে এগিয়ে।";
+            else if(currentSelectedDay <= 21) quote = "অর্ধেক পথ পেরিয়ে এসেছ। এখন থামা মানে সব হারানো।";
+            else if(currentSelectedDay <= 28) quote = "শেষের দিকে এসে গেছ। এখন সবচেয়ে বেশি push দাও।";
+            else quote = "তুমি করে দেখিয়েছ। ৩০ দিন শেষ। এটা শুধু শুরু।";
+            document.getElementById('motivation-quote').innerText = quote;
+
+            // Pin Targets
+            const todayPins = plannerData.days[currentSelectedDay].pinCount || 0;
+            document.getElementById('pin-target-text').innerText = `${todayPins}/15 pins today`;
+            document.getElementById('pin-target-fill').style.width = `${Math.min((todayPins/15)*100, 100)}%`;
+
+            updateIncomeTracker();
+        }
+
+        // --- GENERATE DAY NAVIGATION ---
+        function renderDayNavigation() {
+            const container = document.getElementById('dayNavigation');
+            container.innerHTML = "";
+            for(let i=1; i<=30; i++) {
+                const btn = document.createElement('button');
+                btn.className = `day-btn ${i === currentSelectedDay ? 'active' : ''}`;
+                btn.innerText = `Day ${i}`;
+                btn.onclick = () => {
+                    currentSelectedDay = i;
+                    document.querySelectorAll('.day-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    renderActiveDayTasks();
+                    updateGlobalDashboardStats();
+                };
+                container.appendChild(btn);
+            }
+        }
+
+        // --- RENDER TASKS FOR ACTIVE DAY ---
+        function renderActiveDayTasks() {
+            const container = document.getElementById('taskListContainer');
+            container.innerHTML = "";
+
+            document.getElementById('current-day-title').innerText = `DAY ${currentSelectedDay} — দৈনিক কাজের তালিকা`;
+            document.getElementById('current-day-theme').innerText = `থিম: ${themes[currentSelectedDay-1] || 'জেনারেল প্রোডাক্টিভিটি'}`;
+
+            const dayInfo = plannerData.days[currentSelectedDay];
+            document.getElementById('day-progress-fill').style.width = `${dayInfo.progress}%`;
+
+            defaultTasks.forEach((task, index) => {
+                const isChecked = dayInfo.tasksChecked[task.id] || false;
+                const taskVal = dayInfo.notes[task.id] || "";
+
+                const taskItem = document.createElement('div');
+                taskItem.className = `task-item ${isChecked ? 'completed' : ''}`;
+                taskItem.id = `item-${task.id}`;
+
+                let inputHTML = '';
+                if(task.hasInput) {
+                    if(task.isAnalytics) {
+                        inputHTML = `
+                            <div class="task-inputs-field">
+                                <input type="number" placeholder="Pins" value="${dayInfo.notes[task.id+'_p'] || ''}" oninput="saveTaskInput('${task.id}_p', this.value)">
+                                <input type="number" placeholder="Clicks" value="${dayInfo.notes[task.id+'_c'] || ''}" oninput="saveTaskInput('${task.id}_c', this.value)">
+                                <input type="number" placeholder="Views" value="${dayInfo.notes[task.id+'_v'] || ''}" oninput="saveTaskInput('${task.id}_v', this.value)">
+                            </div>`;
+                    } else if(task.isDailyReview) {
+                        inputHTML = `
+                            <div class="task-inputs-field" style="flex-direction:column;">
+                                <input type="number" placeholder="আজ মোট কয়টি পিন দিলেন? (সংখ্যার মান দিন)" value="${dayInfo.pinCount || ''}" oninput="saveDayPinCount(this.value)">
+                                <input type="text" placeholder="কোনো সেল হয়েছে? (Yes/No + Amount)" value="${dayInfo.notes[task.id+'_s'] || ''}" oninput="saveTaskInput('${task.id}_s', this.value)">
+                                <input type="text" placeholder="আজকের সেরা কাজ কী ছিল?" value="${dayInfo.notes[task.id+'_best'] || ''}" oninput="saveTaskInput('${task.id}_best', this.value)">
+                            </div>`;
+                    } else {
+                        inputHTML = `
+                            <div class="task-inputs-field">
+                                <input type="text" placeholder="${task.placeholder}" value="${taskVal}" oninput="saveTaskInput('${task.id}', this.value)">
+                            </div>`;
+                    }
+                }
+
+                let subtasksHTML = '';
+                if(task.subtasks.length > 0) {
+                    subtasksHTML = `
+                        <button class="btn-expand" onclick="toggleSubtasks('${task.id}')"><i class="fas fa-chevron-down"></i> সাব-টাস্ক দেখুন</button>
+                        <div class="sub-tasks-box" id="sub-${task.id}">
+                            ${task.subtasks.map(st => `<div class="sub-task-item"><i class="far fa-circle" style="color:var(--gold); font-size:10px;"></i> ${st}</div>`).join('')}
+                        </div>`;
+                }
+
+                taskItem.innerHTML = `
+                    <div class="task-main-row">
+                        <label class="checkbox-container">
+                            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleTaskStatus('${task.id}', this.checked)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <span class="time-label">${task.time}</span>
+                        <div class="task-text">${task.text}</div>
+                    </div>
+                    ${subtasksHTML}
+                    ${inputHTML}
+                `;
+                container.appendChild(taskItem);
+            });
+        }
+
+        function toggleSubtasks(id) {
+            const box = document.getElementById(`sub-${id}`);
+            box.style.display = box.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function toggleTaskStatus(taskId, isChecked) {
+            const dayInfo = plannerData.days[currentSelectedDay];
+            dayInfo.tasksChecked[taskId] = isChecked;
+
+            // Recalculate Day Progress
+            const total = defaultTasks.length;
+            const checkedCount = Object.values(dayInfo.tasksChecked).filter(Boolean).length;
+            const percentage = Math.round((checkedCount / total) * 100);
+            dayInfo.progress = percentage;
+
+            document.getElementById(`item-${taskId}`).classList.toggle('completed', isChecked);
+            document.getElementById('day-progress-fill').style.width = `${percentage}%`;
+
+            if(percentage === 100 && isChecked) {
+                confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 }, colors: ['#D4AF37', '#B76E79', '#FFFFFF'] });
+                showToast(`🎉 অসাধারণ! Day ${currentSelectedDay}-এর সব কাজ সম্পন্ন!`);
+            }
+
+            saveToLocalStorage();
+            updateGlobalDashboardStats();
+            renderCalendarGrid();
+        }
+
+        function saveTaskInput(fieldId, val) {
+            plannerData.days[currentSelectedDay].notes[fieldId] = val;
+            saveToLocalStorage();
+        }
+
+        function saveDayPinCount(val) {
+            const num = parseInt(val) || 0;
+            plannerData.days[currentSelectedDay].pinCount = num;
+            saveToLocalStorage();
+            updateGlobalDashboardStats();
+            renderCalendarGrid();
+        }
+
+        // --- CALENDAR GRID RENDER ---
+        function renderCalendarGrid() {
+            const container = document.getElementById('calendarGridContainer');
+            container.innerHTML = "";
+
+            for(let i=1; i<=30; i++) {
+                const dayInfo = plannerData.days[i];
+                const card = document.createElement('div');
+                card.className = "calendar-day-card";
+
+                // Dynamic Borders based on criteria
+                if(dayInfo.progress >= 80) card.style.borderColor = "var(--gold)";
+                else if(dayInfo.progress >= 50) card.style.borderColor = "var(--rose-gold)";
+                else if(dayInfo.progress > 0) card.style.borderColor = "rgba(255,255,255,0.2)";
+                else card.style.borderColor = "rgba(239, 68, 68, 0.3)";
+
+                card.innerHTML = `
+                    <div class="cal-day-num">Day ${i}</div>
+                    <div class="cal-badge">${dayInfo.pinCount || 0} Pins</div>
+                    <div class="cal-mini-progress">
+                        <div class="cal-mini-fill" style="width: ${dayInfo.progress}%"></div>
+                    </div>
+                `;
+                card.onclick = () => {
+                    currentSelectedDay = i;
+                    renderDayNavigation();
+                    renderActiveDayTasks();
+                    updateGlobalDashboardStats();
+                    document.getElementById('today-plan').scrollIntoView();
+                };
+                container.appendChild(card);
+            }
+        }
+
+        // --- PRODUCT TRACKER ---
+        function renderProductTracker() {
+            const tbody = document.getElementById('productTableBody');
+            tbody.innerHTML = "";
+            plannerData.products.forEach((prod, index) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><b>${prod.name}</b></td>
+                    <td><input type="text" class="table-input" value="${prod.price}" oninput="updateProductField(${index}, 'price', this.value)"></td>
+                    <td><span class="badge-status" style="background: rgba(212,175,55,0.15); color: var(--gold);">${prod.status}</span></td>
+                    <td><input type="number" class="table-input" value="${prod.pins}" oninput="updateProductField(${index}, 'pins', this.value)"></td>
+                    <td><input type="number" class="table-input" value="${prod.sales}" oninput="updateProductField(${index}, 'sales', this.value)"></td>
+                    <td><input type="text" class="table-input" value="https://gumroad.com" placeholder="Link"></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function updateProductField(index, field, value) {
+            plannerData.products[index][field] = value;
+            saveToLocalStorage();
+            updateGlobalDashboardStats();
+        }
+
+        // --- INCOME TRACKER ---
+        function updateIncomeTracker() {
+            const goal = parseFloat(document.getElementById('monthly-goal').value) || 200;
+            plannerData.incomeGoal = goal;
+
+            let calculatedSales = 0;
+            plannerData.products.forEach(p => {
+                const sCount = parseInt(p.sales) || 0;
+                const pr = parseFloat(p.price.replace(/[^0-9.]/g, '')) || 0;
+                calculatedSales += (sCount * pr);
+            });
+
+            const percent = Math.min((calculatedSales / goal) * 100, 100);
+            document.getElementById('income-progress-fill').style.width = `${percent}%`;
+
+            let text = "শুরু করো, প্রথম সেলটিই সবচেয়ে দারুণ অনুভূতি এনে দেবে!";
+            if(calculatedSales >= 100) text = "১০০ ডলার! তুমি রিয়েল ডিজিটাল এন্টারপ্রেনার। 👑";
+            else if(calculatedSales >= 50) text = "৫০ ডলার! Pinterest স্ট্র্যাটেজি দারুণ কাজ করছে। 🔥";
+            else if(calculatedSales >= 100) text = "প্রথম উপার্জন! তুমি প্রমাণ করলে এটা সম্ভব। 🎉";
+            document.getElementById('income-motivation').innerText = text;
+            saveToLocalStorage();
+        }
+
+        // --- WEEKLY REVIEW ---
+        function renderWeeklyReview() {
+            const container = document.getElementById('weeklyReviewContainer');
+            container.innerHTML = "";
+            for(let w=1; w<=4; w++) {
+                const card = document.createElement('div');
+                card.className = "mini-card";
+                card.style.textAlign = "left";
+                card.innerHTML = `
+                    <h4 style="color:var(--gold); border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:4px; margin-bottom:10px;">Week ${w} Review</h4>
+                    <div style="display:flex; flex-direction:column; gap:8px; font-family:'Hind Siliguri', sans-serif; font-size:0.85rem;">
+                        <label>✅ এই সপ্তাহে কী ভালো হয়েছে?</label>
+                        <input type="text" class="table-input" value="${plannerData.weekly[w+'_good'] || ''}" oninput="saveWeeklyData('${w}_good', this.value)">
+                        <label>❌ কী করতে পারোনি?</label>
+                        <input type="text" class="table-input" value="${plannerData.weekly[w+'_bad'] || ''}" oninput="saveWeeklyData('${w}_bad', this.value)">
+                        <label>💰 এই সপ্তাহে ইনকাম ($):</label>
+                        <input type="number" class="table-input" value="${plannerData.weekly[w+'_inc'] || ''}" oninput="saveWeeklyData('${w}_inc', this.value)">
+                    </div>
+                `;
+                container.appendChild(card);
+            }
+        }
+
+        function saveWeeklyData(fieldId, val) {
+            plannerData.weekly[fieldId] = val;
+            saveToLocalStorage();
+        }
+
+        // --- MINDSET CORNER ---
+        document.getElementById('moodBox').addEventListener('click', (e) => {
+            if(e.target.classList.contains('mood-btn')) {
+                document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                plannerData.mindset.mood = e.target.getAttribute('data-mood');
+                saveToLocalStorage();
+            }
+        });
+
+        function saveMindsetData() {
+            plannerData.mindset.affirmation = document.getElementById('affirmation-input').value;
+            const sliderVal = document.getElementById('motivation-slider').value;
+            plannerData.mindset.motivation = sliderVal;
+            document.getElementById('motivation-val').innerText = sliderVal;
+            saveToLocalStorage();
+        }
+
+        // --- RESET AND MODAL ACTIONS ---
+        function openResetModal() { document.getElementById('resetModal').style.display = 'flex'; }
+        function closeResetModal() { document.getElementById('resetModal').style.display = 'none'; }
+        function resetAllData() {
+            localStorage.removeItem('master_planner_data');
+            closeResetModal();
+            location.reload();
+        }
+
+        // --- INTERSECTION OBSERVER ANIMATIONS ---
+        function setupIntersectionObserver() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.05 });
+
+            document.querySelectorAll('.glass-card').forEach(card => observer.observe(card));
+        }
+
+        // --- SIDEBAR SCROLL MONITOR & MOBILE TOGGLE ---
+        function setupSidebarNav() {
+            const links = document.querySelectorAll('.nav-links a');
+            links.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    links.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                    if(window.innerWidth <= 768) {
+                        document.getElementById('sidebar').classList.remove('open');
+                    }
+                });
+            });
+
+            document.getElementById('menuToggle').addEventListener('click', () => {
+                document.getElementById('sidebar').classList.toggle('open');
+            });
+        }
+
+        // --- BACKGROUND FLOATING GOLD PARTICLES (CANVAS) ---
+        function initCanvasParticles() {
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 2 + 0.5;
+                    this.speedX = Math.random() * 0.3 - 0.15;
+                    this.speedY = Math.random() * 0.3 - 0.15;
+                    this.alpha = Math.random() * 0.5 + 0.2;
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    if (this.x > canvas.width) this.x = 0;
+                    if (this.x < 0) this.x = canvas.width;
+                    if (this.y > canvas.height) this.y = 0;
+                    if (this.y < 0) this.y = canvas.height;
+                }
+                draw() {
+                    ctx.save();
+                    ctx.globalAlpha = this.alpha;
+                    ctx.fillStyle = '#D4AF37';
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            for (let i = 0; i < 60; i++) particles.push(new Particle());
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => { p.update(); p.draw(); });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+    </script>
+</body>
+</html>
